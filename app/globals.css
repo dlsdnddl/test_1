@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  background-color: #f7f7f7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 font-sans;
+}
+
+html.motion-disabled,
+body.motion-disabled {
+  scroll-behavior: auto !important;
+}
+
+html.motion-disabled *,
+html.motion-disabled *::before,
+html.motion-disabled *::after,
+body.motion-disabled *,
+body.motion-disabled *::before,
+body.motion-disabled *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+}
+
+a {
+  @apply text-brand-600 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-6xl px-6 py-24 sm:px-8 md:px-12 lg:px-16;
+}
+
+html.motion-disabled [data-animate],
+body.motion-disabled [data-animate] {
+  transition: none !important;
+  animation: none !important;
+}
+
+html.motion-disabled .marquee,
+body.motion-disabled .marquee {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .marquee {
+    animation-play-state: paused !important;
+  }
+}
+
+[data-animate='fade-up'] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-animate='fade-up'].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-animate='fade-in'] {
+  opacity: 0;
+}
+
+[data-animate='fade-in'].is-visible {
+  opacity: 1;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at 20% 20%, rgba(43, 107, 255, 0.25), transparent 55%),
+    radial-gradient(circle at 80% 20%, rgba(43, 107, 255, 0.18), transparent 50%),
+    linear-gradient(135deg, rgba(43, 107, 255, 0.08), transparent 70%);
+}
+
+.timeline-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.marquee {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 18s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.motion-toggle {
+  @apply fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full border border-neutral-100 bg-white px-4 py-2 text-sm shadow-lg shadow-black/10 transition;
+}
+
+.motion-toggle[aria-pressed='false'] {
+  @apply text-brand-600;
+}
+
+.motion-toggle[aria-pressed='true'] {
+  @apply text-neutral-500;
+}
+
+.section-heading {
+  @apply font-display text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl;
+}
+
+.section-subheading {
+  @apply mt-4 max-w-2xl text-lg text-neutral-500;
+}
+
+.card-grid {
+  @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.card {
+  @apply rounded-2xl border border-neutral-100 bg-white/70 p-6 shadow-sm backdrop-blur transition will-change-transform will-change-opacity;
+}
+
+.card:hover,
+.card:focus-within {
+  @apply -translate-y-1 shadow-lg;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500;
+}
+
+.caption {
+  @apply text-sm text-neutral-500;
+}
+
+.stat-value {
+  @apply font-display text-4xl font-semibold text-neutral-900;
+}
+
+.stat-label {
+  @apply text-sm uppercase tracking-wide text-neutral-500;
+}
+
+.cta-card {
+  @apply rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm transition;
+}
+
+.cta-card:hover,
+.cta-card:focus-within {
+  @apply -translate-y-1 shadow-lg shadow-brand-500/20;
+}
+
+.cta-card button {
+  @apply mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md transition hover:bg-brand-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    @apply py-16;
+  }
+}
